@@ -1,0 +1,236 @@
+Employee.java
+
+package employee;
+
+public class Employee {
+	private int id;
+	private String firstname;
+	private String lastname;
+	private String username;
+	private String password;
+	private String address;
+	private String contact;
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id=id;
+	}
+	public String getFirstname() {
+		return firstname;
+	}
+	public void setFirstname(String firstname) {
+		this.firstname=firstname;
+	}
+	public String getLastname() {
+		return lastname;
+	}
+	public void setLastname(String lastname) {
+		this.lastname=lastname;
+	}
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username=username;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password=password;
+	}
+	public String getAddress() {
+		return address;
+	}
+	public void setAddress(String address) {
+		this.address=address;
+	}
+	public String getContact() {
+		return contact;
+	}
+	public void setContact(String contact) {
+		this.contact=contact;
+	}
+
+}
+
+
+EmployeeServlet.java
+package employee;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.*;
+import java.sql.*;
+import java.util.ArrayList;
+
+@WebServlet("/EmployeeServlet")
+public class EmployeeServlet extends HttpServlet {
+			
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setContentType("text/html");
+		PrintWriter out=response.getWriter();
+		int id=Integer.valueOf(request.getParameter("id"));
+		String fn=request.getParameter("firstname");
+		String ln=request.getParameter("lastname");
+		String un=request.getParameter("username");
+		String pd=request.getParameter("password");
+		String ad=request.getParameter("address");
+		String cn=request.getParameter("contact");
+		Employee emp=new Employee();
+		emp.setId(id);
+		emp.setAddress(ad);
+		emp.setContact(cn);
+		emp.setFirstname(fn);
+		emp.setLastname(ln);
+		emp.setUsername(un);
+		emp.setPassword(pd);
+		
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/employee","root","keerthan@1a");
+			String query="INSERT INTO employee2(id,firstname,lastname,username,password,address,contact)VALUES(?,?,?,?,?,?,?);";
+			PreparedStatement pd1=con.prepareStatement(query);
+			
+			pd1.setInt(1,emp.getId());
+			pd1.setString(2,emp.getFirstname());
+			pd1.setString(3, emp.getLastname());
+			pd1.setString(4,emp.getUsername());
+			pd1.setString(5,emp.getPassword());
+			pd1.setString(6,emp.getAddress());
+			pd1.setString(7,emp.getContact());
+			int result=pd1.executeUpdate();
+			ArrayList<Employee> list=new ArrayList<>();
+			pd1=con.prepareStatement("SELECT* from employee2");
+			ResultSet rs=pd1.executeQuery();
+			while(rs.next()) {
+				Employee emp2=new Employee();
+				emp2.setId(rs.getInt("id"));
+				emp2.setFirstname(rs.getString("firstname"));
+				emp2.setLastname(rs.getString("lastname"));
+				emp2.setUsername(rs.getString("username"));
+				emp2.setPassword(rs.getString("password"));
+				emp2.setAddress(rs.getString("address"));
+				emp2.setContact(rs.getString("contact"));
+				
+				list.add(emp2);
+				
+			}
+			request.setAttribute("list", list);
+			RequestDispatcher rd=request.getRequestDispatcher("employeedetails.jsp");
+			rd.forward(request, response);
+			
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+		
+	}
+
+}
+
+
+Employeeform.jsp
+package employee;
+
+public class Employee {
+	private int id;
+	private String firstname;
+	private String lastname;
+	private String username;
+	private String password;
+	private String address;
+	private String contact;
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id=id;
+	}
+	public String getFirstname() {
+		return firstname;
+	}
+	public void setFirstname(String firstname) {
+		this.firstname=firstname;
+	}
+	public String getLastname() {
+		return lastname;
+	}
+	public void setLastname(String lastname) {
+		this.lastname=lastname;
+	}
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username=username;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password=password;
+	}
+	public String getAddress() {
+		return address;
+	}
+	public void setAddress(String address) {
+		this.address=address;
+	}
+	public String getContact() {
+		return contact;
+	}
+	public void setContact(String contact) {
+		this.contact=contact;
+	}
+
+}
+
+
+Employeedisplay.jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+    <%@ page import="java.util.*,employee.Employee" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Confirmation</title>
+</head>
+<body>
+<center>
+<h1> Employee registered successfully</h1>
+</center>
+<table border="1" cellpadding="10">
+<% ArrayList<Employee>  list=(ArrayList<Employee>)request.getAttribute("list");%>
+<tr>
+<th>Id</th>
+<th>Firstname</th>
+<th>Lastname</th>
+<th>username</th>
+<th>password</th>
+<th>Address</th>
+<th>contact</th>
+</tr>
+<% for (Employee emp:list){ %>
+<tr>
+<td><%= emp.getId() %></td>
+<td><%= emp.getFirstname() %></td>
+<td><%= emp.getLastname() %></td>
+<td><%= emp.getUsername() %></td>
+<td><%= emp.getPassword() %></td>
+<td><%= emp.getAddress() %></td>
+<td><%= emp.getContact() %></td>
+
+<% } %>
+
+</table>
+
+</body>
+</html>

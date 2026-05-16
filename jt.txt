@@ -1,0 +1,1788 @@
+JFSD
+Module 1 Question Bank
+1. Define Java I/O Streams. Explain the Standard I/O Streams in Java
+ with examples.
+=>Java I/O (Input/Output) Streams are used to read input and produce
+ output in Java programs.
+Stream, which is a sequence of data flowing from a source to a
+ destination.
+Standard I/O Streams in Java
+1. System.in - Standard input stream
+2. System.out - Standard output stream
+ 3. System.err - Standard error stream
+ 1. System.in (Standard Input Stream)
+ Used to take input from the keyboard
+ It is an object of InputStream
+Example:
+import java.util.Scanner;
+public class InputExample {
+}
+public static void main(String[] args) {
+}
+Scanner sc = new Scanner(System.in);
+System.out.print("Enter name: ");
+String name = sc.nextLine();
+System.out.println("Hello " + name);
+2. System.out (Standard Output Stream)
+Used to display normal output
+It is an object of PrintStream
+Example:
+public class OutputExample {
+}
+public static void main(String[] args) {
+}
+System.out.println("Welcome to Java");
+3. System.err (Standard Error Stream)
+Used to display error messages
+Also an object of PrintStream
+Helps separate normal output and error output
+Example:
+public class ErrorExample {
+public static void main(String[] args) {
+System.err.println("This is an error message");
+
+}
+}
+2. Explain briefly the various I/O classes in Java.
+=>Java provides many I/O classes in the java.io package to perform input and
+ output operations.
+These classes are mainly divided into two categories:
+◆ 1. Byte Stream Classes
+Byte stream classes are used to handle 8-bit binary data.
+Used for: images, audio, video files
+Important classes:
+InputStream - reads bytes
+OutputStream - writes bytes
+FileInputStream
+FileOutputStream
+BufferedInputStream
+BufferedOutputStream
+Example:
+FileInputStream fis = new FileInputStream("a.jpg");
+2. Character Stream Classes
+Character stream classes are used to handle 16-bit Unicode text data.
+Used for: text files
+Important classes:
+Reader - reads characters
+Writer-writes characters
+FileReader
+FileWriter
+BufferedReader
+BufferedWriter
+PrintWriter
+Example:
+FileReader $fr=$ new FileReader("a.txt");
+3.What is a Stream in Java? Explain the difference between Byte
+Stream and Character Stream with suitable examples.
+=>A stream in Java is a sequence of data that flows from a source to a
+ destination.
+In Java, streams are mainly of two types:
+InputStream - used to read data from a source
+  OutputStream - used to write data to a destination
+Difference Between Byte Stream and Character Stream
+Feature
+Byte Stream
+Character Stream
+
+The following table:
+"Feature
+","Byte Stream
+","Character Stream
+"
+"Definition
+","Used to read/write raw binary
+ data
+","Used to read/write text
+
+
+data
+"
+"Data size
+
+
+Base classes
+","8-bit bytes
+
+
+InputStream, OutputStream
+","16-bit Unicode characters
+ Reader, Writer
+"
+"Suitable for
+","Images, audio, video
+","Text files
+"
+"Encoding
+ support
+","No encoding handling
+","Supports character
+ encoding
+"
+"Examples
+","FileInputStream,
+ FileOutputStream
+","FileReader, FileWriter
+"
+
+Byte Stream Example:-
+import java.io.FileInputStream;
+public class ByteExample {
+public static void main(String[] args) throws Exception {
+ FileInputStream fis = new FileInputStream("test.txt");
+int $i=$ fis.read();
+System.out.println((char)i);
+fis.close();
+}
+}
+Character Stream Example:-
+import java.io.FileReader;
+public class CharExample {
+public static void main(String[] args) throws Exception {
+}
+}
+FileReader $fr=$ new FileReader("test.txt");
+int $i=$ fr.read();
+System.out.println((char)i);
+fr.close();
+4. What is Serialization and Deserialization in Java? Explain with an
+ example program.
+=> Serialization
+Serialization is the process of converting an object into byte stream so it
+can be:
+saved in a file
+sent over network
+◆ Deserialization
+Deserialization is the process of converting byte stream back into object.
+EXAMPLE CODE:-
+
+import java.io.*;
+class Student implements Serializable {
+ int id $=1$
+}
+String name = "Nithya";
+class Demo {
+}
+public static void main(String[] args) throws Exception {
+}
+// Serialize
+ObjectOutputStream out =
+new ObjectOutputStream(new FileOutputStream("data.txt"));
+out.writeObject(new Student());
+out.close();
+// Deserialize
+ObjectInputStream in =
+new ObjectInputStream(new FileInputStream("data.txt"));
+Student $s=$ (Student) in.readObject();
+in.close();
+System.out.println $(s.id+""+s.name);$
+5.What is the Collection Framework in Java? Explain the hierarchy
+ of the Collection Framework with a neat diagram.
+=> The Java Collection Framework (JCF) provides an architecture to
+ store and manipulate a group of objects.
+It supports operations like searching, sorting, insertion and deletion.
+It consists of:
+Interfaces
+Classes
+Algorithms
+
+Hierarchy of Collection Framework
+The java.util package contains all the classes and interfaces for the Collection
+ framework.
+tturable
+Collection
+interface
+class
+implements
+exterids
+List
+Priority Queue
+ArrayLad
+Decque
+DrketLENT
+Vector
+kack
+PRESIDENCY
+40
+Set
+ArrayDeque
+SortedSet
+TremeSat
+HashSet
+HashSet
+UNIVERSITY
+Iterable → Root interface that provides iterator() to traverse
+ elements.
+Collection → Main interface representing a group of objects.
+List → Ordered collection that allows duplicates.
+ArrayList → Dynamic array implementation.
+ LinkedList → Doubly linked list implementation.
+ Vector → Synchronized dynamic array.
+Stack → LIFO data structure.
+Queue
+Follows FIFO order.
+PriorityQueue → Processes elements by priority.
+ Deque → Double-ended queue.
+ArrayDeque → Resizable array implementation of Deque.
+Set → Stores unique elements (no duplicates).
+•
+HashSet → Uses hashing, no order maintained.
+ LinkedHashSet Maintains insertion order.
+SortedSet → Maintains sorted elements.
+TreeSet Tree-based sorted set.
+27
+6. What are Annotations in Java? Explain the types of annotations
+ with examples.
+=> Annotation in Java is a special tag (metadata) added to a class,
+ method, interface or field to give extra information to the compiler or
+ JVM.
+It does not change the program logic.
+ Built-In Java Annotations used in Java code
+@Override
+@SuppressWarnings
+@Deprecated
+◆ 1. @Override
+Indicates that a method is overriding a parent class method.
+If it is not actually overriding, compile-time error occurs.
+ Example:
+
+class Animal {
+}
+void eatSomething() {}
+class Dog extends Animal {
+}
+@Override
+void eatSomething() {}
+2. @Deprecated
+Marks that a method or class is outdated and should not be used.
+Compiler gives a warning if it is used.
+Example:
+class A {
+}
+@Deprecated
+void oldMethod() {}
+3. @SuppressWarnings
+Used to suppress compiler warnings.
+Commonly used with non-generic collections.
+Example:
+@SuppressWarnings("unchecked")
+ArrayList list = new ArrayList();
+Built-In Java Annotations used in other annotations
+@Target
+@Retention
+@Inherited
+@Documented
+7.What is a Lambda Expression in Java? Explain its uses with
+ examples.
+A Lambda Expression is a feature introduced in Java 8 that provides a
+ clear and concise way to implement a functional interface using an
+ expression.
+It reduces code and improves readability.
+It is treated like a function.
+Syntax
+(argument-list) -> { body }
+ Parts:
+Argument list
+Arrow operator (→)
+ Body
+Uses of Lambda Expression
+To implement functional interface
+To reduce code
+
+Used in collection operations (iterate, filter)
+ Used in multithreading
+Example
+interface Addable {
+}
+int add(int a, int b);
+public class Demo {
+}
+public static void main(String[] args) {
+}
+Addable ad $=(a,b)->(a+b)$;
+System.out.println(ad.add(10, 20));
+8.What is an Interface in Java? Differentiate between Iterable and
+ Iterator interfaces.
+=>An interface in Java is a blueprint of a class that contains abstract
+ methods and constants.
+It is used to achieve abstraction and multiple inheritance.
+A class uses implements keyword to implement an interface.
+Simple Example
+interface Animal {
+}
+void sound();
+class Dog implements Animal {
+public void sound() {
+System.out.println("Bark");
+}
+}
+Difference between Iterable and Iterator
+
+The following table:
+"Feature
+","Iterable
+","Iterator
+"
+"Package
+","java.lang
+","java.util
+"
+"Purpose
+","Provides iterator
+","Traverses elements
+"
+"Main method
+","iterator()
+","hasNext(), next(), remove()
+"
+"Role
+","Root interface for collections
+","Cursor to move through collection
+"
+"Usage
+","Used in for-each loop
+","Used for manual traversal
+"
+
+T
+
+9. What is Java Enumeration? Distinguish between Iteration and
+Enumeration.
+=> Enumeration is an interface used to retrieve elements of legacy
+ collection classes such as Vector and Hashtable.
+It was introduced in JDK 1.0 and is mainly used to traverse elements.
+ ◆ Methods of Enumeration
+hasMoreElements() → checks if more elements exist
+ nextElement() → returns next element
+Difference between Iterator and Enumeration
+
+The following table:
+"Feature
+","Iterator
+","Enumeration
+"
+"Basic
+","Can read and remove elements while
+
+
+traversing
+","Can only read elements
+"
+"Used with
+","All collection framework classes
+","Only legacy classes (Vector,
+ Hashtable)
+"
+"Nature
+","Fail-fast
+","Fail-safe
+"
+"Direction
+","Forward only
+","Forward only
+"
+"Methods
+","hasNext(), next(), remove()
+","hasMoreElements(),
+"
+,,"nextElement()
+"
+
+10. What are ArrayList and Vector? Explain their working with a
+ simple example program.
+=> ArrayList and Vector are classes of the List interface used to store
+ dynamic arrays of objects.
+Both allow duplicate elements
+Both maintain insertion order
+ArrayList
+ArrayList is a dynamic array that is not synchronized, so it is faster.
+ ◆ Vector
+Vector is also a dynamic array but it is synchronized (thread-safe), so it
+ is slower and is a legacy class.
+Code=>
+import java.util.*;
+class Demo {
+public static void main(String[] args) {
+ArrayList<String> $a=$ new ArrayList<>();
+a.add("Apple");
+
+}
+Vector<String> v = new Vector<>();
+v.add("Dog");
+System.out.println(a);
+System.out.println(v);
+}
+11. What are Stack and Queue? Explain their working with a simple
+ example program
+=> Stack and Queue in Java
+Stack and Queue are data structures used to store and process elements.
+◆ Stack
+Stack is a class that follows LIFO (Last In First Out) principle.
+The last element inserted is removed first.
+Common operations: push(), pop()
+Queue
+Queue is an interface that follows FIFO (First In First Out) principle.
+The first element inserted is removed first.
+Common operations: add(), remove()
+ Code=>
+import java.util.*;
+class Demo {
+public static void main(String[] args) {
+// Stack example
+Stack<String> $s=$ new Stack  ();
+s.push("A");
+s.push("B");
+s.pop();
+System.out.println("Stack: " + s);
+// Queue example
+Queue<String> q = new LinkedList<>();
+q.add("X");
+q.add("Y");
+System.out.println("Queue: " + q);
+q.remove();
+}
+}
+12. Explain the Java LinkedList class with an example program.
+=>LinkedList is a class in Java that implements the List interface and uses
+a doubly linked list to store elements.
+It allows duplicate elements, maintains insertion order and is not
+ synchronized.
+
+In LinkedList, insertion and deletion are fast because no shifting of
+elements is required.
+Important Points
+Uses doubly linked list
+Allows duplicates
+Maintains insertion order
+Not synchronized
+Can be used as List, Queue or Stack
+Simple Example Program
+import java.util.*;
+class Demo {
+}
+public static void main(String[] args) {
+}
+LinkedList<String> list = new LinkedList  ();
+list.add("Ravi");
+list.add("Vijay");
+list.add("Ajay");
+System.out.println(list);
+13. Explain briefly about Set and HashSet in Java.
+=>
+Set
+Set is an interface in Java that stores unique elements only (no duplicates).
+It does not maintain insertion order and is part of the collection framework.
+Used when duplicate values are not allowed.
+◆ HashSet
+HashSet is a class that implements the Set interface and uses hashing to
+ store elements.
+Important points:
+Does not allow duplicates
+Does not maintain order
+Allows one null value
+Not synchronized
+Fast for search operations
+Simple Example
+import java.util.*;
+class Demo {
+public static void main(String[] args) {
+HashSet<String> set = new HashSet<>();
+set.add("Apple");
+set.add("Apple"); // duplicate ignored
+ set.add("Banana");
+System.out.println(set);
+
+}
+ }
+14.Differentiate between List and Set with an example program.
+=>
+Difference between List and Set
+
+The following table:
+"Feature
+","List
+","Set
+"
+"Duplicates
+","Allows duplicate elements
+","Does not allow duplicates
+"
+"Order
+","Maintains insertion order
+","Does not maintain order
+"
+"Index
+","Supports index-based access
+","No index concept
+"
+"Null values
+","Allows multiple nulls
+","Allows only one null (HashSet)
+"
+"Main use
+","When duplicates needed
+","When unique elements needed
+"
+
+✓ Simple Example Program
+ import java.util.*;
+class Demo {
+public static void main(String[] args) {
+List<String> list = new ArrayList<>();
+list.add("Apple");
+list.add("Apple"); // allowed
+Set<String> set = new HashSet< ();
+set.add("Apple");
+set.add("Apple"); // ignored
+System.out.println("List: " + list);
+System.out.println("Set: " + set);
+}
+}
+15.Explain TreeSet in Java with an example program.
+=>
+☑ TreeSet in Java
+TreeSet is a class that implements the Set interface and stores elements in
+ sorted (ascending) order.
+It does not allow duplicate elements and uses a tree structure internally.
+Important Points
+Stores unique elements only
+Maintains ascending order
+Does not allow null
+Not synchronized
+Uses tree-based structure
+Simple Example Program
+import java.util.*;
+class Demo {
+
+public static void main(String[] args) {
+}
+}
+TreeSet<String> set = new TreeSet();
+set.add("Ravi");
+set.add("Vijay");
+set.add("Ajay");
+System.out.println(set);
+16.What are HashMap and TreeMap in Java? Explain with example
+programs.
+=>
+HashMap
+HashMap is a class that stores data in key-value pairs using hashing.
+ It does not maintain any order.
+Points:
+• Keys are unique
+Allows one null key
+Fast
+Not synchronized
+TreeMap
+TreeMap is a class that stores key-value pairs in sorted order of keys.
+ It uses a tree structure.
+Points:
+• Keys are unique
+Maintains sorted order
+Does not allow null key
+Not synchronized
+Simple Example
+import java.util.*;
+class Demo {
+public static void main(String[] args) {
+HashMap<Integer, String> h = new HashMap<>();
+h.put(2,"B");
+h.put(1,"A");
+TreeMap<Integer, String> t = new TreeMap<>();
+t.put(2,"B");
+t.put(1,"A");
+System.out.println(h);
+System.out.println(t);
+}
+}
+
+17.What are Comparable and Comparator interfaces in Java? Give
+ at least five differences between them.
+=>
+Comparable
+Comparable is an interface in java.lang used to sort objects of a class in
+ natural order.
+It has only one method:
+compareTo(Object o)
+Comparator
+Comparator is an interface in java.util used to sort objects in different
+ways (custom order).
+It has two methods:
+compare(Object ol, Object o2)
+equals(Object obj)
+Differences between Comparable and Comparator
+
+The following table:
+"Feature
+","Comparable
+","Comparator
+"
+"Package
+","java.lang
+","java.util
+"
+"Method
+","compareTo()
+","compare()
+"
+"Sorting type
+","Natural sorting
+","Custom sorting
+"
+"Number of methods
+","One
+","Two
+"
+"Modification
+","Changes original class
+","Separate class
+"
+"Sorting sequences
+","Only one
+","Multiple possible
+"
+
+18.Explain Java Lambda Expressions with examples for: No parameter
+Single parameter Multiple parameters
+=>
+A Lambda Expression is a feature of Java 8 used to provide a short and
+clear way to implement a functional interface.
+It reduces code and improves readability.
+Syntax:
+(argument-list) -> { body }
+1. No Parameter Lambda
+Lambda without any input parameter.
+ Sayable s = () -> "Hello";
+2. Single Parameter Lambda
+Lambda with one input parameter.
+
+Sayable s = (name) -> "Hello " + name;
+  3. Multiple Parameters Lambda
+  Lambda with more than one parameter.
+Addable ad $=(a,b)->(a+b)$;
+19.What is JDBC? Explain the four types of JDBC drivers.
+=>JDBC (Java Database Connectivity) is an API used to connect Java
+ programs with databases and execute SQL queries.
+It is used to insert, update, delete and retrieve data from a database.
+Types of JDBC Drivers
+Type 1: JDBC-ODBC Bridge
+Converts JDBC calls into ODBC calls
+Easy to use
+Slow performance
+Not recommended now
+◆ Type 2: Native Driver
+Uses database native library
+Faster than Type 1
+Needs client installation
+Type 3: Network Protocol Driver
+Uses middleware server
+Fully written in Java
+No client library needed
+Costly to maintain
+Type 4: Thin Driver
+Converts JDBC calls directly to database protocol
+Fully written in Java
+Fastest and most used
+20.Explain briefly the important classes and interfaces of JDBC.
+=>
+Important Classes and Interfaces of JDBC
+JDBC provides several interfaces and classes in the java.sql package to
+ connect and work with databases.
+Important JDBC Interfaces
+Driver
+Used to connect Java application with database.
+ Connection
+Represents the connection between Java program and database.
+ Statement
+Used to execute SQL queries.
+PreparedStatement
+
+Used to execute precompiled SQL queries.
+CallableStatement
+Used to call stored procedures.
+ResultSet
+Stores the result returned by SQL query.
+ ResultSetMetaData
+Provides information about ResultSet.
+Database MetaData
+Provides information about database.
+RowSet
+A wrapper over ResultSet.
+◆ Important JDBC Classes
+DriverManager
+Manages database drivers and establishes connection.
+Blob
+Used to store large binary data.
+Clob
+Used to store large character data.
+21.Explain in detail the five steps of Java Database Connectivity.
+=>JDBC connectivity is done in five simple steps to connect Java with a
+ database.
+JDBC steps are: Load driver → Create connection → Create statement
+ → Execute query → Close connection.
+◆ Step 1: Load the Driver
+Load the driver class using:
+Class.forName("oracle.jdbc.driver.OracleDriver");
+Makes driver available.
+Step 2: Create Connection
+Create connection using:
+Connection con = DriverManager.getConnection(url, user, password);
+ Connects Java program to database.
+◆ Step 3: Create Statement
+ Create statement to run SQL:
+ Statement stmt = con.createStatement();
+ Used to execute queries.
+Step 4: Execute Query
+
+Run SQL query:
+ResultSet rs = stmt.executeQuery("select * from emp");
+ Gets data from database.
+◆ Step 5: Close Connection
+ con.close();
+Closes database connection.
+
+Module 2 Question Bank
+1.Define Servlet. Explain how Servlet operates along with its
+advantages.
+=> A Servlet is a server-side web component used to create dynamic web
+ applications.
+It resides on the server and responds to client requests.
+How Servlet Operates
+The working of a servlet is as follows:
+1 Client sends request
+Web browser sends HTTP request to the web server.
+2 Servlet container receives request
+The container loads and creates servlet if not already created.
+3 init() method is called
+Initializes the servlet (called only once).
+4 service() method is called
+Processes each client request and generates response.
+5 destroy() method is called
+→ Called once when servlet is removed.
+Advantages of Servlet
+✓ Better performance (uses thread for each request)
+Portable (Java based)
+Robust (managed by JVM)
+✓ Secure (Java security features)
+2. Explain the HTTP Request Methods in Servlet.
+HTTP Request Methods in Servlet
+HTTP request methods are used by the client to send requests to the
+ server.
+Important HTTP Methods
+GET
+Used to request information from the server
+Handled by doGet()
+POST
+Used to send data to the server
+Handled by doPost()
+PUT
+Used to upload or update resource on server
+
+Handled by doPut()
+DELETE
+Used to delete resource from server
+Handled by doDelete()
+HEAD
+Same as GET but returns only header
+• Handled by doHead()
+3. What is Servlet Container. Explain Servlet Container States.
+=>
+Servlet Container
+A Servlet Container is a part of a web server that manages the execution
+ and life cycle of servlets.
+It is responsible for loading, initializing, invoking and destroying servlets
+ handles communication between client and servlet.
+Example: Apache Tomcat.
+Servlet Container States
+1. Loading and Instantiation
+The container loads the servlet class.
+It creates the servlet object.
+2. Initialization State
+The container calls the init() method.
+Servlet is initialized.
+This method is called only once.
+◆ 3. Service State
+The container calls the service() method for every client request.
+Servlet processes the request and generates response.
+4. Destroy State
+The container calls the destroy() method.
+Servlet is removed from memory.
+Called only once when server shuts down.
+
+4. What is servlet Interface. Explain methods in Servlet Interface with
+ a example code.
+=> The Servlet interface is the core interface in the servlet API that must
+ be implemented by every servlet.
+It defines the life-cycle methods that are invoked by the servlet container.
+Package: javax.servlet
+Methods in Servlet Interface
+init(ServletConfig config)
+→ Called by the container to initialize the servlet.
+→ Executed only once.
+◆ service(ServletRequest req, ServletResponse res)
+→ Called for each client request.
+→ Used to process the request and generate response.
+◆ destroy()
+→ Called once before the servlet is removed.
+→ Used to release resources.
+◆ getServletConfig()
+→ Returns the ServletConfig object.
+◆ getServletInfo()
+→ Returns information about the servlet.
+Simple Example
+import javax.servlet.*;
+import java.io.*;
+public class MyServlet implements Servlet {
+public void init(ServletConfig config) {}
+public void service(ServletRequest req, ServletResponse res)
+}
+throws IOException {
+PrintWriter out = res.getWriter();
+out.println("Hello Servlet");
+public void destroy() {}
+public ServletConfig getServletConfig() { return null; }
+public String getServletInfo() { return "Demo"; }
+}
+
+5. What is GenericServlet Class. Explain the methods in GenericServlet
+ Class.
+=> GenericServlet is an abstract class in javax.servlet package that
+ implements the Servlet interface.
+It provides a simple way to create servlets
+- It is protocol-independent.
+Methods in GenericServlet
+◆ init(ServletConfig config)
+→ Initializes the servlet.
+→ Called once by the container.
+◆ service(ServletRequest req, ServletResponse res)
+→ Abstract method.
+→ Must be implemented to handle client request.
+destroy()
+→ Called before the servlet is removed.
+→ Used to release resources.
+getServletConfig()
+→ Returns the ServletConfig object.
+◆ getServletInfo()
+→ Returns information about the servlet.
+◆ log(String msg)
+→ Writes message to servlet log file.
+6.What is HttpServlet Class. Explain the methods in HttpServlet Class.
+=> HttpServlet is an abstract class in the javax.servlet.http package that
+ extends GenericServlet.
+It is used to create HTTP protocol-based servlets for web applications.
+-It handles HTTP requests and responses.
+Important Methods of HttpServlet
+◆ doGet(HttpServletRequest req, HttpServletResponse res)
+→ Handles GET request
+→ Used to retrieve data
+◆ doPost(HttpServletRequest req, HttpServletResponse res)
+→ Handles POST request
+→ Used to send form data
+
+doPut(HttpServletRequest req, HttpServletResponse res)
+→ Handles PUT request
+→ Used to update resource
+◆ doDelete(HttpServletRequest req, HttpServletResponse res)
+→ Handles DELETE request
+→ Used to delete resource
+◆ doHead(HttpServletRequest req, HttpServletResponse res)
+→ Handles HEAD request
+→ Returns only header information
+7.Explain in brief Life cycle of a Servlet.
+=> The web container maintains the life cycle of a servlet instance.
+1.Load servlet class
+2. Create servlet instance
+3.Call the init(-) method
+4.Call the service(-.-)
+ method
+READY
+5.Call the destroy()
+ method
+Steps in Servlet Life Cycle
+1 Servlet class is loaded
+The classloader loads the servlet class when first request comes.
+2 Servlet instance is created
+The web container creates the servlet object (only once).
+3 init() method is invoked
+Called once to initialize the servlet.
+4 service() method is invoked
+Called for each client request to process it.
+
+5 destroy() method is invoked
+Called before removing the servlet to release resources.
+8.Explain in detail Steps to Create a servlet.
+Steps to Create a Servlet
+The following steps are used to create a servlet.
+◆ Step 1: Create a Java Class
+Create a servlet class by extending HttpServlet.
+◆ Step 2: Compile the Servlet
+Compile the servlet using the servlet API.
+◆ Step 3: Create web.xml
+Configure the servlet in the deployment descriptor (web.xml).
+◆ Step 4: Deploy the Servlet
+Place the servlet class in the web application directory and deploy it on the
+ server.
+◆ Step 5: Start the Server
+Start the servlet container (Tomcat) and access the servlet through
+ browser.
+9.What is Servlet Request, Explain with a example Program.
+ => ServletRequest is an interface that contains methods to get
+ information from the client request such as parameters, protocol, server
+ name, etc.
+Package: javax.servlet
+Important Methods
+getParameter(String name) → gets form data
+getParameterNames() → returns all parameter names
+getProtocol() → returns protocol name
+getServerName() → returns server name
+Simple Example Program
+import javax.servlet.*;
+ import java.io.*;
+public class MyServlet extends GenericServlet {
+public void service(ServletRequest req, ServletResponse res)
+
+}
+throws IOException {
+PrintWriter out = res.getWriter();
+String name = req.getParameter("name");
+out.println("Hello " + name);
+10. What is RequestDispather in Servlet. Explain forward and include
+ method
+=> RequestDispatcher is an interface used to forward the request from one
+ servlet to another resource (servlet, JSP or HTML) on the server.
+--Package: javax.servlet
+--Used for server-side request transfer.
+Methods of RequestDispatcher
+◆ forward()
+Forwards the request from one resource to another.
+The control is transferred completely to the target resource.
+The original servlet does not continue after forwarding.
+Syntax:
+RequestDispatcher rd = req.getRequestDispatcher("next");
+ rd.forward(req, res);
+include()
+Includes the content of another resource in the current response.
+The original servlet continues execution after include.
+Syntax:
+RequestDispatcher rd = req.getRequestDispatcher("next");
+ rd.include(req, res);
+11.With a example Program explain RequestDispather interface.
+=> RequestDispatcher is an interface used to forward a request from one
+ servlet to another resource (servlet, JSP or HTML) on the server.
+It is available in the javax.servlet package.
+It works on the server side.
+Methods
+forward() → transfers control to another resource
+ include() → includes output of another resource
+Simple Example Program
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+ import java.io.*;
+public class FirstServlet extends HttpServlet {
+public void doGet(HttpServletRequest req, HttpServletResponse res)
+ throws IOException, ServletException {
+RequestDispatcher rd =
+req.getRequestDispatcher("second");
+rd.forward(req, res); // forward to second servlet
+}
+}
+12. Explain SendRedirect() in Servlet. Explain with a example
+ Program.
+=> sendRedirect() is a method of HttpServletResponse used to redirect
+ the client to another resource such as a servlet, JSP or external website.
+It performs client-side redirection.
+Syntax
+response.sendRedirect("url");
+Important Points
+Request is redirected to a new URL
+Browser makes a new request
+URL is visible in address bar
+Can redirect to external sites
+Simple Example Program
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.io.*;
+public class FirstServlet extends HttpServlet {
+public void doGet(HttpServletRequest req, HttpServletResponse res)
+}
+throws IOException {
+res.sendRedirect("second"); // redirect to second servlet
+}
+
+What happens
+Client requests FirstServlet
+Browser is redirected to SecondServlet
+New request is generated
+13.What is Session Tracking. Explain in brief Session Tracking
+ Techniques.
+=> Session Tracking is a mechanism used to maintain the state of a user
+ across multiple requests in a web application.
+Since HTTP is stateless, session tracking helps the server remember the
+ client.
+Session Tracking Techniques
+◆1. Cookies
+Small text file stored in browser
+Sent automatically with each request
+Easy to use
+2. URL Rewriting
+Session id is appended to URL
+Works even if cookies are disabled
+URL becomes lengthy
+3. Hidden Form Fields
+Hidden data stored inside HTML form
+Sent when form is submitted
+Works only with form submission
+◆ 4. HttpSession
+Server-side session management
+Stores user data on server
+Most secure and widely used
+14.What is URL Rewriting explain with a example Program.
+=>URL Rewriting is a session tracking technique in which the session ID
+or data is appended to the URL.
+It is used when cookies are disabled to maintain user session.
+Data is passed through the URL.
+Syntax
+response.encodeURL("url");
+
+or
+response.sendRedirect("next?name=value");
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.io.*;
+public class FirstServlet extends HttpServlet {
+public void doGet(HttpServletRequest req, HttpServletResponse res)
+throws IOException {
+PrintWriter out = res.getWriter();
+out.println("<a href='second?name=Nithya'>Next</a>");
+}
+}
+15. What is HTTP session Interface, Explain the HTTP Session
+ Methods
+=>The HttpSession interface is used in Java Servlets to manage session
+ information of a user.
+It helps in maintaining state between multiple
+ requests since HTTP is a stateless protocol.
+In this approach, the web container creates a unique session ID for each
+ user.
+This session ID is used to identify and track a particular user across
+ multiple requests.
+An object of the HttpSession interface is used to:
+Bind objects (store data)
+Retrieve and manipulate session information such as session ID,
+ creation time, and last accessed time
+Methods to get HttpSession object:
+getSession() - Returns existing session or creates a new one
+getSession(boolean create) - Returns session based on condition
+Methods of HttpSession Interface
+1. getId()
+
+Returns a unique session ID
+Used to identify a particular user
+2. getCreationTime()
+
+Returns the time when the session was created
+3.
+
+Measured in milliseconds since January 1, 1970
+getLastAccessedTime()
+Returns the last time the user accessed the session
+
+Helps in tracking user activity
+4. invalidate()
+
+Invalidates the session
+0
+Removes all stored data
+
+Commonly used during logout
+16. What is JSP, Explain the Advantages of JSP over Servlet
+=>JSP (Java Server Pages) is a technology used to create dynamic web
+ applications.
+It is an extension of Servlet technology and allows
+embedding Java code inside HTML using JSP tags.
+A JSP page consists of HTML tags and JSP elements, making it easier to
+ design web pages.
+JSP is processed on the server and converted into a
+ servlet before execution.
+Advantages of JSP over Servlet:
+1. Easy to Maintain
+JSP separates presentation (HTML) from business logic, making
+ code easier to manage.
+2. Less Code
+JSP provides tags, expression language, and implicit objects,
+ reducing Java code.
+3. Fast Development
+JSP does not require recompilation and redeployment after changes.
+4. Extension to Servlet
+JSP supports all features of servlets along with additional
+ functionalities like JSTL and EL.
+17. With A Neat Diagram explain the LifeCycle of A JSP (or)
+19. WIth a Neat Diagram explain the Page Life cycle of JSP
+=>
+
+Phases of JSP Life Cycle
+Client
+JSP
+JSP Translator
+Servlet
+ (.java file)
+Compiler
+.class file
+Buffer
+ (Dynamic
+ Content)
+Servlet Object
+JRE
+(Java
+ Runtime
+ Environment)
+Explanation
+The JSP Life Cycle describes how a JSP page is processed and executed
+by the web container. It consists of the following phases:
+1. Translation Phase
+The JSP page is converted into a servlet by the JSP translator.
+2. Compilation Phase
+The generated servlet is compiled into a class file.
+3. Class Loading
+The class loader loads the compiled servlet class.
+4. Instantiation
+An object of the servlet is created.
+5. Initialization (jspInit())
+Called once to initialize the JSP.
+6. Request Processing (_jspService())
+Called for every request to generate response.
+7. Destruction (jspDestroy())
+Called once before JSP is destroyed to release resources.
+18. Explain the Directory Structure of JSP
+
+=>The directory structure of JSP defines how files are organized in a web
+ application so that the web container can locate and execute JSP pages
+ properly.
+A standard directory structure must be followed for proper deployment on
+ a server like Apache Tomcat.
+The Directory structure of JSP
+web-app
+(Context-Root)
+JSP
+WEB-INF
+classes
+class files
+web.xml
+lib
+Static Resources (eg. Html.Images.css etc.)
+Explanation:
+Root Directory
+Contains JSP files, HTML files, and other resources accessible to the
+ client.
+WEB-INF Folder
+This folder is not directly accessible by the client and contains
+ configuration files.
+
+web.xml
+Deployment descriptor used to configure the web application.
+classes Folder
+Contains compiled Java classes (servlets, beans).
+lib Folder
+Contains JAR files required for the application.
+20. Explain the 3 JSP Scripting Elements with a example code.
+=>JSP scripting elements are used to insert Java code inside a JSP page.
+ There are three types of scripting elements:
+1. Scriptlet Tag
+Used to write Java code inside JSP
+Syntax:
+<% java code %>
+Example:
+
+<html>
+<body>
+<% out.print("welcome to jsp"); %>
+</body>
+</html>
+2. Expression Tag
+Used to display output directly to the browser
+No need to use out.print()
+Syntax:
+<%= expression %>
+Example:
+<html>
+<body>
+<%= "Welcome to JSP" %>
+</body>
+</html>
+3. Declaration Tag
+Used to declare variables and methods
+Code is placed outside the service method
+Syntax:
+<%! declaration %>
+Example:
+<html>
+<body>
+<%! int data $=50$; %>
+<%= "Value is: " + data %>
+</body>
+</html>
+21. Briefly Explain JSP Implicit objects
+=>JSP implicit objects are predefined objects created by the web container.
+They are automatically available in JSP pages without explicit declaration
+ and are used to simplify JSP development.
+There are 9 implicit objects available in JSP:
+List of JSP Implicit Objects
+1. out (JspWriter)
+Used to write data to the response output.
+Example: out.print("Hello");
+2. request (HttpServletRequest)
+Used to get request information such as parameters, headers, etc.
+
+Example: request.getParameter("name");
+3. response (HttpServletResponse)
+Used to send response to client or redirect to another resource.
+ Example: response.sendRedirect("url");
+4. config (ServletConfig)
+Used to get initialization parameters of JSP page.
+5. application (ServletContext)
+Used to access application-level data and initialization parameters.
+6. session (HttpSession)
+Used to store and retrieve user session data.
+7. pageContext (PageContext)
+Used to manage attributes in different scopes (page, request, session,
+ application).
+8. page (Object)
+Refers to the current JSP page (same as this).
+9. exception (Throwable)
+Used to handle exceptions (only available in error pages).
+22. With are JSP Directives, explain in brief.
+=>JSP Directives are special instructions that tell the web container how to
+ translate a JSP page into a servlet.
+They control the overall structure and
+ behavior of the JSP page.
+Syntax:
+<%@ directive attribute="value" %>
+Types of JSP Directives
+1. Page Directive
+Defines attributes that apply to the entire JSP page
+• Used to import packages, set content type, error handling, etc.
+ Example:
+<%@ page import="java.util.Date" %>
+Today is: $<\frac{0}{0}=$ new Date() %>
+2. Include Directive
+Used to include content of another file (JSP, HTML, etc.)
+Inclusion happens at translation time
+Example:
+<%@ include file="header.html" %>
+3. Taglib Directive
+Used to define custom tag libraries
+Helps in using predefined/custom tags in JSP
+
+Example:
+<%@ taglib uri="http://www.xyz.com/tags" prefix="mytag" %>
+<mytag:currentDate/>
+23. Briefly Explain the exception handling in jsp
+=>An exception is an error that occurs at runtime. Exception handling in
+JSP is used to handle such errors and prevent the application from crashing,
+ ensuring smooth execution of web applications.
+In JSP, exception handling can be done in two ways:
+1. Using errorPage and isErrorPage Attributes
+The errorPage attribute is used in the JSP page where an exception
+ may occur.
+The isErrorPage attribute is used in the error page to handle the
+ exception.
+Example:
+process.jsp
+<%@ page errorPage="error.jsp" %>
+ $<\%=100/0$ %>
+error.jsp
+<%@ page isErrorPage="true" %>
+ Sorry, an exception occurred!
+Exception: $<\frac{0}{0}=$ exception %>
+2. Using <error-page> in web.xml
+This method handles exceptions globally for the application.
+No need to specify errorPage in every JSP file.
+Example:
+<web-app>
+<error-page>
+<exception-type>java.lang.Exception</exception-type>
+<location>/error.jsp</location>
+</error-page>
+</web-app>
+24. What is Java Bean explain with an simple example code.
+A JavaBean is a reusable Java class that follows certain conventions and is
+used in web applications to store and manipulate data.
+Features of JavaBean:
+It must have a no-argument constructor
+It should be Serializable
+It provides getter and setter methods to access properties
+
+JavaBeans help in creating reusable components and separating business
+ logic from presentation.
+•
+Advantages of JavaBean:
+Provides reusability of components
+Encapsulates multiple objects into a single unit
+Easy to maintain and use in different applications
+Example of JavaBean
+Bean Class:
+package mypack;
+public class Employee implements java.io.Serializable {
+ private int id;
+}
+private String name;
+public Employee() {}
+public void setId(int id) { this.id = id; }
+public int getId() { return id; }
+public void setName(String name) { this.name = name; }
+public String getName() { return name; }
+Using JavaBean:
+Employee e = new Employee();
+e.setName("Arjun");
+System.out.println(e.getName());
+25. Explain setProperty and getProperty Action Tags in JSP with a
+ example.
+=>In JSP, jsp:setProperty and jsp:getProperty action tags are used with
+ JavaBeans to set and retrieve property values.
+These tags help in
+simplifying the interaction between JSP pages and JavaBean objects.
+1. jsp:setProperty
+Used to set the value of a property in a JavaBean
+It calls the corresponding setter method of the bean
+Syntax:
+<jsp:setProperty name="beanName" property="propertyName"
+ value="value" />
+2. jsp:getProperty
+Used to get the value of a property from a JavaBean
+
+It calls the corresponding getter method
+Syntax:
+<jsp:getProperty name="beanName" property="propertyName" />
+☑
+Example
+Bean Class:
+public class Student {
+}
+private String name;
+public void setName(String name) { this.name = name; }
+public String getName() { return name; }
+JSP Page:
+<jsp:useBean id="obj" class="Student" />
+<jsp:setProperty name="obj" property="name" value="Nithya" />
+Name: <jsp:getProperty name="obj" property="name" />
+26. What is MVC? With a neat Diagram explain the MVC
+ Architecture
+=>MVC (Model-View-Controller) is a design pattern used to develop
+ web applications by separating the application into three components:
+Model - Handles data and business logic
+View - Handles user interface (UI)
+Controller - Handles user input and controls flow
+This separation makes the application easy to manage, maintain, and
+ scalable.
+Diagram of MVC Architecture
+
+Controller
+Request
+Request Information
+Response Information
+Send Data
+User
+Response
+View
+Model
+Explanation of Components
+1. Model
+Represents application data and business logic
+Interacts with database
+Example: JavaBean, DAO
+2. View
+• Represents the presentation layer
+• Displays data to user
+Example: JSP pages
+3. Controller
+Acts as an intermediary between Model and View
+Receives user request and processes it
+Example: Servlet
+Working of MVC
+1. User sends request through browser
+2. Controller receives request
+3. Controller interacts with Model to process data
+4. Model returns data to Controller
+5. Controller sends data to View
+6. View displays response to user
+27. Explain the different Layers of MVC Model Layer, DAO Layer,
+ Controller Layer, View Layer
+=>MVC architecture divides the application into different layers to separate
+
+responsibilities and improve maintainability. The main layers are:
+1. Model Layer
+The Model layer represents the data and business logic of the
+ application
+It manages application data and performs operations on it
+It interacts with the database through DAO layer
+Example: JavaBeans (Employee, Student classes)
+2. DAO Layer (Data Access Object)
+The DAO layer is responsible for database operations
+• It performs CRUD operations (Create, Read, Update, Delete)
+ It acts as a bridge between Model and Database
+Example: Classes that use JDBC to connect database
+3. Controller Layer
+The Controller layer handles user requests and controls application
+ flow
+• It receives input from user, processes it, and interacts with Model
+It sends the response to the View
+Example: Servlets
+4. View Layer
+The View layer is responsible for displaying output to the user
+It presents data received from Controller
+It contains UI components
+Example: JSP, HTML pages
+Working Summary
+1. User sends request → Controller
+2. Controller → Model & DAO
+3. DAO interacts with Database
+4. Result → Controller → View
+5. View displays response
+Module 3
+1. With a neat Diagram Explain Architecture of Hibernate.
+=>The Hibernate architecture is a layered structure that defines how
+ Hibernate interacts with Java applications and databases.
+It includes
+ various components such as SessionFactory, Session, Transaction,
+ Configuration, and Query.
+
+Hibernate architecture is divided into four layers:
+Java Application
+Persistent Object
+Hibernate
+Hibernate.Properties
+Database
+Layers of Hibernate Architecture
+1. Java Application Layer
+Contains the main application code
+
+Interacts with Hibernate API
+XML Mapping
+2. Hibernate Framework Layer
+Core layer that provides ORM functionality
+Includes Session, SessionFactory, Transaction, Query
+3. Backend API Layer
+Uses APIs like JDBC, JTA, JNDI
+Handles communication with database
+4. Database Layer
+Actual database where data is stored
+Example: MySQL, Oracle
+Main Components
+Configuration - Loads configuration and mapping files
+SessionFactory - Creates Session objects (heavyweight, thread-safe)
+Session - Used to interact with database (lightweight)
+Transaction - Represents unit of work
+Query - Used to retrieve data using HQL
+ Working
+1. Application interacts with Hibernate
+2. Configuration loads settings and mapping
+3. SessionFactory creates Session
+4. Session communicates with database
+5. Transaction manages operations
+
+2. With example explain the below terms Session, Session Factory,
+ Transaction, Query, Criteria Objects
+=>Hibernate provides several important objects to interact with the
+ database such as Session, SessionFactory, Transaction, Query, and
+ Criteria.
+1. Session
+A Session is used to get a connection with the database
+It is lightweight and used to save or retrieve objects
+Example:
+Session session = factory.openSession();
+ session.save(obj);
+2. SessionFactory
+SessionFactory is used to create Session objects
+It is a heavyweight and thread-safe object
+Example:
+SessionFactory factory = configuration.buildSessionFactory();
+3. Transaction
+A Transaction represents a unit of work
+It ensures operations like insert, update, delete are completed
+ successfully
+Example:
+Transaction $t=$ session.beginTransaction();
+session.save(obj);
+t.commit();
+✔ 4. Query
+Query is used to retrieve data using HQL (Hibernate Query
+ Language)
+It returns result as a list
+Example:
+Query $q=$ session.createQuery("from Employee");
+ List list $=q.list()$;
+5. Criteria Object
+Criteria is used to create object-oriented queries
+It is used to apply conditions and retrieve data
+Example:
+Criteria $c=$ session.createCriteria(Employee.class);
+ List list = c.list();
+
+3. Explain the steps in creating the Hibernate application in Eclipse
+ IDE.
+To create a Hibernate application in Eclipse IDE, follow these steps:
+1. Create Java Project
+Go to File → New → Java Project
+Enter project name and click Finish
+2. Add Hibernate JAR Files
+Right click project → Build Path → Add External Archives
+Add all required Hibernate JAR files
+Add database connector (e.g., MySQL connector)
+3. Create Persistent Class
+Create a Java class (POJO) with properties, getters, and setters
+ This class represents the database table
+Example: Employee class
+4. Create Database Table
+Create a table corresponding to the class in the database
+Example: EMPLOYEE table
+5. Create Mapping File
+Create.hbm.xml file
+Map Java class properties with database columns
+Example: employee.hbm.xml
+6. Create Configuration File
+Create hibernate.cfg.xml
+Add database details like URL, username, password, dialect
+7. Create Application Class
+Write a Java class to perform operations (insert, update, etc.)
+Use Session, Transaction, and save methods
+8. Run the Application
+Right click on main class → Run as Java Application
+ Data will be stored in database
+4. Explain the Steps in creating the hibernate application with
+ Annotation.
+=>Hibernate application can be created using annotations, which removes
+ the need for XML mapping files. The steps are:
+
+1. Create Maven Project
+Go to File → New → Maven Project in Eclipse
+Select archetype (quickstart) and click Next
+2. Add Dependencies in pom.xml
+Add required Hibernate and database connector dependencies
+Example:
+<dependency>
+<groupId>org.hibernate</groupId>
+<artifactId>hibernate-core</artifactId>
+<version>4.1.6.Final</version>
+</dependency>
+<dependency>
+<groupId>com.mysql</groupId>
+<artifactId>mysql-connector-j</artifactId>
+<version>8.0.31</version>
+</dependency>
+3. Create Persistent Class (Entity Class)
+Create a Java class and use annotations:
+
+@Entity
+@Table
+Marks class as entity
+Specifies table name
+Example:
+@Entity
+@Id→ Specifies primary key
+@Table(name="Employee")
+public class Employee {
+@Id
+private int id;
+private String firstName, lastName;
+}
+4. Create Configuration File
+Create hibernate.cfg.xml
+Add database configuration (driver, URL, username, password,
+ dialect)
+5. Create Application Class
+Create a class to perform database operations
+Example:
+Configuration configuration = new Configuration()
+ .configure()
+
+.addAnnotatedClass(Employee.class);
+SessionFactory sessionFactory = configuration.buildSessionFactory();
+ Session session = sessionFactory.openSession();
+ Transaction transaction = session.beginTransaction();
+session.save(obj);
+transaction.commit();
+ session.close();
+6. Run the Application
+Right click → Run as Java Application
+Data will be stored in the database
+5.Explain the steps in Creating Web Application Using Hibernate with
+ example code
+=>A web application using Hibernate uses JSP for presentation, Bean
+ class for data, and DAO class for database operations.
+Steps:
+1. Create JSP Page (index.jsp)
+Used to get input from user and send data to server
+Example:
+<form action="register.jsp" method="post">
+Name:<input type="text" name="name"/><br><br/>
+Password:<input type="password" name="password"/><br><br/>
+Email ID:<input type="text" name="email"/><br><br/>
+<input type="submit" value="register"/>
+ </form>
+2. Create Bean Class (User.java)
+Represents the data (POJO class)
+Example:
+public class User {
+private int id;
+private String name, password, email;
+public void setName(String name) { this.name=name; }
+public String getName() { return name; }
+}
+3. Create DAO Class (UserDao.java)
+Used to interact with database
+Example:
+
+public static int register(User u) {
+ Session session = factory.openSession();
+ Transaction $t=$ session.beginTransaction();
+int $i=$ (Integer) session.save(u);
+t.commit();
+session.close();
+return i;
+}
+4. Create JSP Processing Page (register.jsp)
+Gets data from form and stores using DAO
+Example:
+<jsp:useBean id="obj" class="User"></jsp:useBean>
+<jsp:setProperty property="*" name="obj"/>
+<%
+int $i=$ UserDao.register(obj);
+$if(i>0)$
+out.print("Successfully registered");
+ %>
+5. Create Mapping File (user.hbm.xml)
+Maps Java class with database table
+6. Create Configuration File (hibernate.cfg.xml)
+Contains database details and mapping file
+7. Run the Application
+Deploy and run on server
+Data will be stored in database
+6. What is HQL. Explain the Common Methods in Query Interface
+=>HQL (Hibernate Query Language) is similar to SQL but it works on
+ Java objects instead of database tables.
+Instead of using table names, it uses class names, making it database
+ independent.
+Features of HQL:
+Database independent
+Uses object-oriented concepts
+Supports polymorphic queries
+Easy for Java programmers
+Query Interface
+
+The Query interface is used to execute HQL queries.
+It is obtained using the createQuery() method of the Session object.
+ Example:
+Query query = session.createQuery("from Employee");
+Common Methods of Query Interface
+1. executeUpdate()
+Used to execute update or delete queries
+2. list()
+O
+Returns result as a list
+3. setFirstResult(int rowno)
+Specifies starting position of result
+4. setMaxResult(int rowno)
+Limits number of records returned
+5. setParameter(int position, Object value)
+
+Sets value using position-based parameter
+6. setParameter(String name, Object value)
+Example
+Sets value using named parameter
+Query $q=$ session.createQuery("from Emp");
+q.setFirstResult(5);
+q.setMaxResult(10);
+List list = q.list();
+7. What is HCQL.explain with a example
+=>HCQL (Hibernate Criteria Query Language) is used to retrieve
+records based on specific conditions (criteria).
+It provides an object-oriented way of querying, unlike HQL which is
+ string-based.
+The Criteria interface is used to create and execute queries.
+Advantages of HCQL:
+Easy to use for Java programmers
+Supports adding multiple conditions
+Object-oriented query approach
+✓ Criteria Interface
+The Criteria object is obtained using:
+Criteria $c=$ session.createCriteria(Emp.class);
+Example
+1. Retrieve all records:
+Criteria $c=$ session.createCriteria(Emp.class);
+List list = c.list();
+2. Retrieve records with condition:
+
+Criteria $c=$ session.createCriteria(Emp.class);
+ c.add(Restrictions.gt("salary", 10000));
+List list = c.list();
+3. Retrieve records with ordering:
+Criteria $c=$ session.createCriteria(Emp.class);
+c.addOrder(Order.asc("salary"));
+List list = c.list();
+8. With a example Explain Hibernate Named Query using
+ Annotations.
+=>A Hibernate Named Query is a query defined with a meaningful name.
+It helps to reuse queries instead of writing them multiple times in code.
+Named queries can be defined using annotations in the persistent class.
+Annotations Used
+@Named Queries → Used to define multiple named queries
+ @NamedQuery → Used to define a single query
+Example
+Persistent Class with Named Query:
+@Named Queries({
+@NamedQuery(
+name = "findEmployeeByName",
+query = "from Employee e where e.name = :name"
+)
+})
+@Entity
+@Table(name="em")
+public class Employee {
+}
+@Id
+@GeneratedValue
+int id;
+String name;
+int salary;
+String job;
+Using Named Query:
+TypedQuery query = session.getNamedQuery("findEmployeeByName");
+ query.setParameter("name", "amit");
+List<Employee> list = query.getResultList();
+ Explanation
+
+Named query is defined inside the class using annotations
+• It is accessed using getNamedQuery() method
+•
+Parameters are passed using setParameter()
+9. Explain different levels of Caching in hibernate?
+=>
+Levels of Caching in Hibernate (6 Marks)
+ Caching in Hibernate improves application performance by storing
+ frequently accessed data in memory, reducing database access.
+There are two levels of caching in Hibernate:
+1. First Level Cache (Session Cache)
+Stored in the Session object
+Enabled by default
+Available only within a single session
+Data is not shared across multiple sessions
+Key Points:
+•
+Mandatory cache
+Improves performance within a session
+Data is lost when session is closed
+2. Second Level Cache
+Stored in the SessionFactory object
+Shared across multiple sessions
+Not enabled by default (must be configured)
+Key Points:
+• Global cache for application
+Improves performance across sessions
+Uses cache providers like EHCache, OSCache
+Difference
+First Level Cache Second Level Cache
+Session level
+SessionFactory level
+Default enabled Needs configuration
+Not shared
+Shared across sessions
